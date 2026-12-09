@@ -6,6 +6,11 @@ All notable changes to browserserve are documented here. The format is based on
 
 ## [Unreleased]
 
+## [0.1.25] - 2026-12-09
+
+### Changed
+- The image now bundles Chrome 159.0.8154.59 on amd64 (was 158.0.8127.88); arm64 stays on Chromium 159.0.8154.6.
+
 ### Security
 - Updated `serde_json` to 1.0.157 for RUSTSEC-2026-0649 (deserializing `RawValue` from a map skipped JSON validation) and RUSTSEC-2026-0650 (parsing untrusted input could overflow the stack); updated `serde` to 1.0.230 and `pin-project-lite` to 0.2.19, whose previous versions were yanked.
 
