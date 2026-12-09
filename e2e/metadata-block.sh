@@ -23,6 +23,13 @@ wait_ready() {
   done
   return 1
 }
+wait_available() {
+  for _ in $(seq 1 120); do
+    curl -s -m1 "http://127.0.0.1:$PORT/pressure" | grep -q '"isAvailable":true' && return 0
+    sleep 0.5
+  done
+  return 1
+}
 curl_rc() { docker exec -u 999 "$C" curl -s -o /dev/null -m 3 "$@"; echo $?; }
 
 cleanup
@@ -51,6 +58,7 @@ rc=$(curl_rc http://100.100.100.200/); check "on: 100.100.100.200 refused" "$([ 
 rc=$(curl_rc -g 'http://[::ffff:169.254.169.254]/'); check "on: IPv4-mapped IPv6 refused" "$([ "$rc" = "7" ] && echo 1)" "curl rc=$rc"
 check "on: resolv.conf rewritten" "$(docker exec "$C" grep -q 'nameserver 1.1.1.1' /etc/resolv.conf && echo 1)" "$(docker exec "$C" cat /etc/resolv.conf)"
 check "on: public names resolve" "$(docker exec -u 999 "$C" getent hosts en.wikipedia.org >/dev/null && echo 1)" "no DNS"
+wait_available; check "on: accepts sessions" "$([ $? = 0 ] && echo 1)" "$(curl -s "http://127.0.0.1:$PORT/pressure")"
 BROWSERSERVE_URL="ws://127.0.0.1:$PORT" BROWSERSERVE_TOKEN=$TOKEN npx tsx metadata-block-browser.ts || fail=1
 cleanup
 

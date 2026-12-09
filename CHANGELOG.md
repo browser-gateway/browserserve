@@ -6,6 +6,12 @@ All notable changes to browserserve are documented here. The format is based on
 
 ## [Unreleased]
 
+### Security
+- Updated `serde_json` to 1.0.157 for RUSTSEC-2026-0649 (deserializing `RawValue` from a map skipped JSON validation) and RUSTSEC-2026-0650 (parsing untrusted input could overflow the stack); updated `serde` to 1.0.230 and `pin-project-lite` to 0.2.19, whose previous versions were yanked.
+
+### Fixed
+- The weekly browser check refused its own first test connections: two test servers measure their capacity at boot on the same runner, and a test that connected right after the measurement found the CPU still busy (`503`, reason `pressure`). The check, and `e2e/metadata-block.sh`, now wait until `/pressure` reports `isAvailable` before testing.
+
 ## [0.1.24] - 2026-11-25
 
 ### Changed
