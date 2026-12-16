@@ -290,7 +290,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the development workflow.
 
 ## License
 
-© 2026 Monostellar Limited.
+© 2026 Browser Gateway Ltd.
 
 Licensed under either of
 
@@ -304,4 +304,4 @@ terms or conditions.
 
 ---
 
-<sub>An open-source tool by <a href="https://monostellar.com">Monostellar Labs</a>.</sub>
+<sub>An open-source tool by <a href="https://browsergateway.com">Browser Gateway Ltd</a>.</sub>

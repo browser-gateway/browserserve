@@ -5,7 +5,7 @@ edition = "2024"
 # MSRV: floor is what the code actually uses (Duration::from_mins/from_hours, 1.91+).
 # CI pins and verifies this in M5.
 rust-version = "1.91"
-authors = ["Monostellar Limited (https://monostellar.com)"]
+authors = ["Browser Gateway Ltd (https://browsergateway.com)"]
 license = "MIT OR Apache-2.0"
 description = "Self-hosted browser server: one instance runs and auto-scales isolated Chrome sessions over CDP."
 readme = "README.md"

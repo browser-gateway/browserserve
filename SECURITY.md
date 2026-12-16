@@ -7,7 +7,7 @@ a security report.
 
 - Use GitHub's [private vulnerability reporting](https://github.com/browser-gateway/browserserve/security/advisories/new)
   ("Report a vulnerability" under the Security tab), or
-- email hello@monostellar.com.
+- email hello@browsergateway.com.
 
 Include a description, reproduction steps, affected versions, and any known
 impact. We aim to acknowledge reports within a few business days.

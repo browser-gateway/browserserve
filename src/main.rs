@@ -15,7 +15,7 @@ use std::time::Duration;
     name = "browserserve",
     version,
     about = "Self-hosted browser server",
-    after_help = "by Monostellar Labs \u{b7} https://monostellar.com"
+    after_help = "by Browser Gateway Ltd \u{b7} https://browsergateway.com"
 )]
 struct Cli {
     #[command(subcommand)]
